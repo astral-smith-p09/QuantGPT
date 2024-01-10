@@ -1,7 +1,6 @@
 import os
 import logging
 from typing import Iterator
-from dotenv import load_dotenv
 from llama_index import (
     LLMPredictor,
     StorageContext,
@@ -19,8 +18,6 @@ from llama_index.callbacks.base import BaseCallbackHandler
 from llama_index import GPTVectorStoreIndex, SimpleDirectoryReader
 from llama_index.node_parser import SimpleNodeParser
 from llama_index.text_splitter import TokenTextSplitter
-
-load_dotenv()
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
@@ -92,7 +89,7 @@ class QuantSimpleVectorStorage:
         logger.info('Loading documents...')
 
         text_splitter = TokenTextSplitter(
-            separator="## ", chunk_size=1024, chunk_overlap=128)
+            separator="\n## ", chunk_size=1024, chunk_overlap=0)
 
         node_parser = SimpleNodeParser.from_defaults(
             text_splitter=text_splitter,
